@@ -66,6 +66,7 @@ class ConsentViewModelTest extends TestCase
                 'coreCookieLifetime' => 3600,
                 'logUrl' => 'https://shop.test/nebula_consent/log/record/',
                 'logKeys' => [],
+                'cookies' => ['preferences' => [], 'statistics' => [], 'marketing' => []],
             ],
             $vm->getConfig()
         );
@@ -183,5 +184,23 @@ class ConsentViewModelTest extends TestCase
         $known = (new KnownCookies())->getAll();
         self::assertSame($known, $this->viewModel([])->getCookies());
         self::assertSame($known, $this->viewModel([Config::XML_PATH_COOKIE_LIST => '{nope'])->getCookies());
+    }
+
+    public function testConfigListsCookieNamesOfSwitchableCategoriesOnly(): void
+    {
+        $json = (string) json_encode([
+            ['category' => 'statistics', 'name' => '_ga'],
+            ['category' => 'statistics', 'name' => '_ga_*'],
+            ['category' => 'marketing', 'name' => '_fbp'],
+            ['category' => 'necessary', 'name' => 'PHPSESSID'],
+            ['category' => '', 'name' => 'mystery'],
+        ]);
+
+        $cookies = $this->viewModel([Config::XML_PATH_COOKIE_LIST => $json])->getConfig()['cookies'];
+
+        self::assertSame(
+            ['preferences' => [], 'statistics' => ['_ga', '_ga_*'], 'marketing' => ['_fbp']],
+            $cookies
+        );
     }
 }

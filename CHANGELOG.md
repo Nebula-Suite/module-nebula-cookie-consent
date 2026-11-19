@@ -10,6 +10,10 @@ Versions move in **lockstep** across every package in the NFT stack. See
 
 ## [Unreleased]
 
+### Added
+
+- Shipped list of known cookies (Magento core, Nebula consent, Google Analytics 4, Google Ads, Meta, Microsoft Advertising, Microsoft Clarity, Hotjar) with provider, lifetime and purpose in seven locales. The dialog shows it when no `cookies/list` is declared. Draft texts, pending the legal review. Nebula-Suite/module-nebula-cookie-consent#17.
+
 ### Changed
 
 - The preferences dialog is opened and closed by `x-htmldialog` with the theme's `nftDialog` component, like the other NFT dialogs. `banner.ts` loses its `showModal()`, backdrop and `command="close"` fallbacks and asks for the dialog with a `nebula-consent-open` event. The package now requires `nebula/magento2-theme-frontend-nft`, which ships Alpine and the plugin. Siteation/nebula-frontend#1119.

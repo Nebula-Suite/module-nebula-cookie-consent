@@ -40,8 +40,7 @@ class CookieListFormProvider implements FormDataProviderInterface
             '_notices' => [[
                 'type' => 'warning',
                 'message' => (string) __(
-                    'This list is not legal advice. Have the cookies your shop sets and their categories '
-                    . 'checked against the law that applies to your shop.'
+                    'This list is not legal advice. Have the cookies your shop sets and their categories checked against the law that applies to your shop.'
                 ),
             ]],
         ];

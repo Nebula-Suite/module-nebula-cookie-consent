@@ -15,7 +15,6 @@ namespace Nebula\CookieConsent\Model;
 class KnownCookies
 {
     private const NECESSARY = 'necessary';
-    private const PREFERENCES = 'preferences';
     private const STATISTICS = 'statistics';
     private const MARKETING = 'marketing';
 

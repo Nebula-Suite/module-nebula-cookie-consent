@@ -219,6 +219,8 @@ Tags often set cookies the cookie list does not mention. With **Cookie Scanner >
 on (the default), the storefront script reads `document.cookie` a few seconds after load and after every
 consent change, and posts the names no cookie list entry covers to `nebula_consent/scanner/report`. Names
 only: no value, nothing about the visitor. Each name is sent once per browser tab.
+The report runs whatever the visitor chose, before or without consent, since it sends no identifier;
+a shop whose privacy text lists what runs before consent should mention it.
 
 An entry ending in `*` (`_gcl_*`) or holding an angle bracket placeholder (`_ga_<container id>`) covers every
 name it matches. A wildcard whose fixed start is shorter than three characters covers nothing, as in the

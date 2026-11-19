@@ -39,6 +39,11 @@ describe('removeDeclined', () => {
         expect(names()).toContain(COOKIE_NAME);
     });
 
+    it('ignores a bare or too short wildcard instead of sweeping every cookie', () => {
+        removeDeclined({ ...DENIED }, { marketing: ['*', '_*', 'PH*'] });
+        expect(names()).toHaveLength(6);
+    });
+
     it('does nothing without a declared list', () => {
         expect(removeDeclined({ ...DENIED }, undefined)).toBe(0);
         expect(names()).toHaveLength(6);

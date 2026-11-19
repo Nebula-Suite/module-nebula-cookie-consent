@@ -9,9 +9,15 @@
 import { CORE_COOKIE, COOKIE_NAME, type Choices } from './state';
 
 const PROTECTED = [COOKIE_NAME, CORE_COOKIE];
+/** A prefix pattern shorter than this (a bare `*`) would sweep up session and cart cookies. */
+const MIN_PREFIX = 3;
 
 function matches(name: string, pattern: string): boolean {
-    return pattern.endsWith('*') ? name.startsWith(pattern.slice(0, -1)) : name === pattern;
+    if (!pattern.endsWith('*')) {
+        return name === pattern;
+    }
+    const prefix = pattern.slice(0, -1);
+    return prefix.length >= MIN_PREFIX && name.startsWith(prefix);
 }
 
 /** The host and each parent domain with at least two labels, as `domain=` values. */

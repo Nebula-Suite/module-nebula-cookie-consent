@@ -190,7 +190,7 @@ shop may not set at all, so a shop that uses none of the listed tools should dec
 
 After a Reject, a withdrawal or any custom choice, and again on every page view with a current answer,
 `module.js` expires the first-party cookies the merchant declared in `cookies/list` for each declined
-category (`preferences`, `statistics`, `marketing`). A name ending in `*` matches a prefix (`_ga_*`).
+category (`preferences`, `statistics`, `marketing`). A name ending in `*` matches a prefix (`_ga_*`) of at least three characters; a bare `*` is ignored.
 Necessary rows, rows without a category and the consent cookies are never touched.
 
 Out of reach: third-party cookies (set by another domain, only that domain can remove them), HttpOnly

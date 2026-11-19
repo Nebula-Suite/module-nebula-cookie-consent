@@ -189,12 +189,13 @@ shop may not set at all, so a shop that uses none of the listed tools should dec
 ### Removing declined cookies
 
 After a Reject, a withdrawal or any custom choice, and again on every page view with a current answer,
-`module.js` expires the first-party cookies the merchant declared in `cookies/list` for each declined
-category (`preferences`, `statistics`, `marketing`). A name ending in `*` matches a prefix (`_ga_*`) of at least three characters; a bare `*` is ignored.
+`module.js` expires the first-party cookies of each declined category (`preferences`, `statistics`,
+`marketing`) from the effective cookie list: the declared `cookies/list`, else the shipped known cookies.
+A `<placeholder>` in a name acts as `*`. A name ending in `*` matches a prefix (`_ga_*`) of at least three characters; a bare `*` is ignored.
 Necessary rows, rows without a category and the consent cookies are never touched.
 
 Out of reach: third-party cookies (set by another domain, only that domain can remove them), HttpOnly
-cookies, and cookies the merchant did not declare. Declare every first-party cookie a gated script sets.
+cookies, and cookies that are on neither list. Declare every first-party cookie a gated script sets.
 
 ### Script gating
 

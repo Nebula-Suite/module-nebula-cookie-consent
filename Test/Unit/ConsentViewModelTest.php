@@ -54,6 +54,7 @@ class ConsentViewModelTest extends TestCase
             Config::XML_PATH_POLICY_VERSION => '3',
             Config::XML_PATH_LIFETIME => '90',
             Config::XML_PATH_CORE_COOKIE_LIFETIME => '3600',
+            Config::XML_PATH_COOKIE_LIST => (string) json_encode([['category' => 'necessary', 'name' => 'PHPSESSID']]),
         ], true, '2');
 
         self::assertSame(
@@ -202,5 +203,16 @@ class ConsentViewModelTest extends TestCase
             ['preferences' => [], 'statistics' => ['_ga', '_ga_*'], 'marketing' => ['_fbp']],
             $cookies
         );
+    }
+
+    public function testConfigFallsBackToShippedCookieNamesWhenNoneDeclared(): void
+    {
+        $cookies = $this->viewModel([])->getConfig()['cookies'];
+
+        self::assertContains('_ga', $cookies['statistics']);
+        self::assertContains('_ga_*', $cookies['statistics']);
+        self::assertContains('_gcl_au', $cookies['marketing']);
+        self::assertNotContains('PHPSESSID', array_merge(...array_values($cookies)));
+        self::assertSame([], array_filter(array_merge(...array_values($cookies)), static fn (string $n): bool => str_contains($n, '<')));
     }
 }

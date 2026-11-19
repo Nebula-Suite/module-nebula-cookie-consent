@@ -159,17 +159,18 @@ class Consent implements ArgumentInterface
     }
 
     /**
-     * Declared cookie names per switchable category. Rows without a switchable category are left
-     * out: necessary cookies are never removed.
+     * Cookie names per switchable category, from the effective list (declared, else shipped).
+     * Rows without a switchable category are left out: necessary cookies are never removed. A
+     * `<placeholder>` in a name becomes a `*` wildcard (`_ga_<container id>` removes `_ga_*`).
      *
      * @return array<string, list<string>>
      */
     private function getCookieNamesByCategory(): array
     {
         $names = ['preferences' => [], 'statistics' => [], 'marketing' => []];
-        foreach ($this->config->getCookieList() as $row) {
+        foreach ($this->getCookies() as $row) {
             if (isset($names[$row['category']])) {
-                $names[$row['category']][] = $row['name'];
+                $names[$row['category']][] = (string) preg_replace('/<[^>]*>/', '*', $row['name']);
             }
         }
 

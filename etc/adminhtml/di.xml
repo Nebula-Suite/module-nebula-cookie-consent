@@ -8,4 +8,22 @@
             </argument>
         </arguments>
     </type>
+    <type name="Magento\Backend\Model\Menu\Item">
+        <plugin name="nebula_cookie_consent_required_modules" type="Nebula\CookieConsent\Plugin\MenuItemRequiredModules"/>
+    </type>
+    <type name="Nebula\CookieConsent\Plugin\MenuItemRequiredModules">
+        <arguments>
+            <argument name="requiredModules" xsi:type="array">
+                <item name="Nebula_CookieConsent::banner_texts" xsi:type="array">
+                    <item name="form" xsi:type="string">Nebula_Form</item>
+                </item>
+                <item name="Nebula_CookieConsent::cookie_list" xsi:type="array">
+                    <item name="form" xsi:type="string">Nebula_Form</item>
+                </item>
+                <item name="Nebula_CookieConsent::unknown_cookies" xsi:type="array">
+                    <item name="grid" xsi:type="string">Nebula_Grid</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
 </config>

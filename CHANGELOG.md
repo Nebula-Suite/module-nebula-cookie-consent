@@ -25,7 +25,7 @@ Versions move in **lockstep** across every package in the NFT stack. See
 
 - The consent lifetime defaults to 180 days (was 365). The lifetime is checked against the answer's age on every page, so visitors whose answer is 181 to 365 days old are asked again once; the log retention stays 365 days. Nebula-Suite/module-nebula-cookie-consent#6.
 - The preferences dialog is the native `<dialog>` again, with no Alpine in the module templates: `banner.ts` calls `showModal()`, closes on the close button, a backdrop click and a saved choice, and leaves Escape to the browser. The `nebula-consent-open` event and the `x-htmldialog` and `nftDialog` attributes are gone. The package still requires `nebula/magento2-theme-frontend-nft`, which loads `module.js`.
-- The config and tags payloads sit in two `<script type="application/json">` blocks (`data-nebula-consent-config`, `data-nebula-consent-tags`) inside the consent root instead of `data-config` / `data-tags` attributes. About a third smaller, readable in devtools, no CSP hash needed. Encoded with `JSON_HEX_TAG|JSON_HEX_AMP`. The script still reads the attributes for one release, for themes that override `consent.phtml`. Siteation/nebula-frontend#1082.
+- The config and tags payloads sit in two `<script type="application/json">` blocks (`data-nebula-consent-config`, `data-nebula-consent-tags`) inside the consent root instead of `data-config` / `data-tags` attributes. About a third smaller, readable in devtools, no CSP hash needed. Encoded with `JSON_HEX_TAG|JSON_HEX_AMP`. The script still reads the attributes for one release, for themes that override `consent.phtml`.
 
 ### Added
 
@@ -39,20 +39,19 @@ Versions move in **lockstep** across every package in the NFT stack. See
 - Banner, preferences dialog and re-open button (F3): Accept all, Reject all and Customize at equal
   prominence, a native `<dialog>` with `role=switch` toggles, plain token CSS in `module.css`,
   strings in seven locales (de, en, es, fr, it, nl, pl). The markup is static per store view,
-  so full page cache is safe. Siteation/nebula-frontend#949.
+  so full page cache is safe.
 - Consent log: table `nebula_consent_log` (random consent id, granted categories, schema and
   policy version, store view, time; no IP or other visitor identifier), a same-origin JSON record
   endpoint with a rate limit, a daily retention cron with configurable days, and a read-only
-  Nebula grid under Customers > Consent Log with its own ACL resource. Siteation/nebula-frontend#953.
+  Nebula grid under Customers > Consent Log with its own ACL resource.
 - Package skeleton for `nebula/magento2-cookie-consent` (off by default): system config
   (enable, privacy URL, policy version, lifetime), a view model feeding a data island, and a
-  probe block that survives the layout strip. Siteation/nebula-frontend#947.
+  probe block that survives the layout strip.
 - Consent state script (`view/frontend/web/js/module.js`, built from TypeScript and committed):
   the `nebula_consent` cookie (schema and policy version, timestamp, consent id, categories),
   the `consent-mode` localStorage mirror with the seven Google signals, Magento's
   `user_allowed_save_cookie` merged per website id, and a re-prompt when the policy version
   changes or the lifetime runs out. Corrupt or old storage falls back to denied.
-  Siteation/nebula-frontend#948.
 - Consent Mode v2 (basic): `gtag('consent','default')` with all seven signals denied, `wait_for_update`
   500 and `ads_data_redaction` goes first, a stored choice is applied with `update` before any tag, and
   every save sends `update` (`ad_user_data` and `ad_personalization` follow Marketing), the Microsoft
@@ -60,10 +59,9 @@ Versions move in **lockstep** across every package in the NFT stack. See
   New optional setting "Denied-by-default Regions". Magento_GoogleGtag's Analytics and Ads tags are
   silenced server-side while the module is enabled and loaded by the script after consent instead
   (Analytics on Statistics, Ads on Marketing), purchase and conversion events included. The advanced
-  switch and `url_passthrough` stay in Pro. Siteation/nebula-frontend#950.
+  switch and `url_passthrough` stay in Pro.
 - Script gating registry (decision 6): any module registers a script by category, `src` (https URL
   or `Vendor_Module::path`) and allowed attributes through `Model\GatedScripts` in its own
   `di.xml`. Rendered as inert `<script type="text/plain">` before `</body>`, activated once by the
   consent script when its category is granted, also on a later grant without a reload. Hosts go
   in the registering module's `etc/csp_whitelist.xml`; inline bodies are refused.
-  Siteation/nebula-frontend#951.

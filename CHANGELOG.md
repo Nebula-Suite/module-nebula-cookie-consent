@@ -9,7 +9,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [1.0.0] - 2026-12-13
 
-First release. It requires `nebula/magento2-storefront-core` and `nebula/magento2-theme-storefront` `^2.0`.
+First release. It requires `nebula/magento2-storefront-core` and `nebula/magento2-theme-storefront` `^1.0 || ^2.0`.
 
 ### Added
 

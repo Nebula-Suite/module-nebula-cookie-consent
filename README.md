@@ -1,6 +1,6 @@
 # Nebula Cookie Consent
 
-Cookie consent for the Nebula NFT storefront. Off by default: installing it changes nothing until a
+Cookie consent for the Nebula Storefront. Off by default: installing it changes nothing until a
 merchant enables it. This package is a tool for collecting consent; it is not legal advice.
 
 It holds the consent record, a banner with preferences, Consent Mode v2 for Google and Microsoft tags,
@@ -25,7 +25,7 @@ unchanged, so a shop keeps its log rows and no visitor is asked again.
 
 ## Status
 
-Version 1.0.x-dev is the extracted package. It requires `nebula/magento2-storefront-core` and
+Version 1.0 is the first release. It requires `nebula/magento2-storefront-core` and
 `nebula/magento2-theme-storefront`. The preferences dialog is a native `<dialog>`. The roadmap is in the repository issues.
 
 ## Install
@@ -37,7 +37,6 @@ bin/magento setup:upgrade
 
 In a project that works from source clones, clone the repository beside the other Nebula sources
 and add a path repository that matches it, for example `{"type": "path", "url": "nebula-src/*"}`.
-Until nebula-frontend drops its copy of the package, do not install both.
 
 Configure under **Stores > Configuration > Nebula > Cookie Consent** (`nebula_cookie_consent/general/*`):
 enable, privacy policy URL, policy version (raise it to ask everyone again) and consent lifetime in days. **Banner** picks the layout (bar, box or corner) and the position per store view.

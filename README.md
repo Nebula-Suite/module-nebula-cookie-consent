@@ -15,7 +15,7 @@ unchanged, so a shop keeps its log rows and no visitor is asked again.
 
 | Decision (owner, 2026-10-26) | Meaning for this repo |
 | --- | --- |
-| Storefront | NFT only, the same reach as before the move |
+| Storefront | Nebula Storefront only, the same reach as before the move |
 | Admin | Screens require the free Nebula Admin (`nebula/admin`) |
 | Pro | `Nebula_CookieConsentPro` keeps today's split |
 | Consent log | No IP address, a random consent id only |
@@ -159,7 +159,7 @@ included), as JSON plus its SHA-256. A log row's `store_id` and `policy_version`
 
 In the Nebula CMS block editor add the **Cookie List** component (Content panel) to the privacy page. It prints the
 declared cookies per category as tables and has an optional heading and heading level. It needs Nebula CMS
-(`Nebula_Component`); there is no Magento widget, since the shop is NFT only.
+(`Nebula_Component`); there is no Magento widget, since the shop runs the Nebula Storefront.
 
 ### Banner and preferences
 
